@@ -16,4 +16,11 @@ if (ENTRY.length < 1 || ENTRY.length > 60) {
 if (ENTRY.trim().length === 0) {
   throw new Error("entry must not be only white space");
 }
+if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
+  throw new Error("entry must be a single line");
+}
+const words = ENTRY.trim().split(/\s+/);
+if (words.length < 1 || words.length > 3) {
+  throw new Error(`entry must be 1 to 3 words, got ${words.length}`);
+}
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
